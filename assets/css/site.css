@@ -3,7 +3,7 @@
   /* Rustic cream palette: khadi, kattha, terracotta, jute, haldi */
   --ink: #3a2618;
   --ink-2: #2e1f14;
-  --muted: #7a6450;
+  --muted: #6b5644;  /* 4.5:1+ on the jute footer for 45+ readers */
   --line: #e2d5bf;
   --tile: #ebe0cc;
   --soft: #efe5d3;
@@ -319,3 +319,12 @@ svg.i { width: 24px; height: 24px; flex: none; }
 .lab-tag { justify-self: start; padding: 4px 10px; background: #f3c74f; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .lab-tag.live { background: var(--ink); color: var(--cream-text); }
 .lab-card:hover b { text-decoration: underline; }
+
+/* Help and policy pages */
+.info { max-width: 760px; margin: 0 auto; padding: 48px var(--pad) 80px; font-size: 18px; line-height: 1.7; }
+.info h1 { margin: 0 0 24px; font-weight: 300; font-size: clamp(34px, 5vw, 56px); line-height: 1; text-transform: uppercase; letter-spacing: -.02em; }
+.info h1 b { font-weight: 700; }
+.info h2 { margin: 32px 0 8px; font-size: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.info p, .info ul { margin: 0 0 12px; }
+.info a { text-decoration: underline; }
+.tbc { background: #f3c74f; color: var(--ink); padding: 0 4px; }

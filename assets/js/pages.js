@@ -45,6 +45,10 @@
     const cat = PBP.categories.find((c) => c.id === p.cat);
     const col = PBP.colours.find((c) => c.id === p.colour);
     document.title = `${p.name} | Pradhan by Panchayat`;
+    const canon = document.createElement('link'); canon.rel = 'canonical'; canon.href = new URL(`product.html?id=${p.id}`, location.href).href;
+    const ld = document.createElement('script'); ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: new URL(img(p.img), location.href).href, brand: { '@type': 'Brand', name: 'Pradhan by Panchayat' }, offers: { '@type': 'Offer', price: p.price, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: canon.href } });
+    document.head.append(canon, ld);
     let size = p.sizes.length === 1 ? p.sizes[0] : '';
     const others = PBP.products.filter((x) => x.id !== p.id);
     const voices = { sweaters: ['Pradhan ji', 'Panchayat meeting or a wedding, this never lets me down.'], shirts: ['Sachiv ji', 'Fine for the office. Even better on the bike to Phulera.'], kurtas: ['Prahlad Cha', 'Cloth is only good when a village’s hands have made it.'], 'nehru-jackets': ['Pradhan ji', 'Wear it once to a shaadi and everyone asks who the Pradhan is.'], pajamas: ['Vikas', 'For the evenings when the panchayat office is finally shut.'], gifts: ['Sachiv ji', 'Sent one home to Papa. He called twice.'] };

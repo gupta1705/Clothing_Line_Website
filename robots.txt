@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /lab/
+Sitemap: https://gupta1705.github.io/Clothing_Line_Website/sitemap.xml

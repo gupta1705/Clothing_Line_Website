@@ -5,6 +5,12 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).parent
+# shortcut: GitHub Pages address, swap for the real domain when it is bought (canonical, OG and sitemap use it)
+SITE = 'https://gupta1705.github.io/Clothing_Line_Website/'
+PREVIEW = True  # flip to False when the real catalogue and prices are in data.js
+TBC = lambda s: f'<mark class="tbc">{s}</mark>'  # placeholder TVF must fill before launch
+CONTACT = {'entity': TBC('Registered company name'), 'address': TBC('Registered office address, Mumbai'), 'email': TBC('care@ email'),
+           'phone': TBC('Customer care phone'), 'gstin': TBC('GSTIN'), 'hours': 'Monday to Saturday, 10 am to 6 pm'}
 
 
 def ver(f):
@@ -99,11 +105,11 @@ def footer(active):
   <h3>Edits</h3><div class="tags"><a href="shop.html?edit=Phulera%20Everyday">Phulera Drops</a> <a href="shop.html?edit=Pradhan%20Office%20Edit">Office Edit</a> <a href="shop.html?edit=Festive%20Edit">Festive Edit</a> <a href="shop.html?edit=Loom%20Fresh">Loom Fresh</a> <a href="shop.html?edit=Gifting">Diwali Gifting</a></div>
   <div class="fcols">
     <div><h3>Shop</h3><ul><li><a href="shop.html">Shop All</a></li><li><a href="shop.html?edit=Gifting">Gift Sets</a></li><li><a href="shop.html?wish=1">Wishlist</a></li></ul></div>
-    <div><h3>Help</h3><ul><li><a href="product.html#size-guide">Size Guide</a></li><li><a href="#" data-soon="Delivery details at launch">Delivery</a></li><li><a href="#" data-soon="Size exchange within 15 days">Returns &amp; Exchange</a></li></ul></div>
-    <div><h3>Company</h3><ul><li><a href="about.html">About Pradhan</a></li><li><a href="about.html#enquire">Bulk &amp; Office Gifting</a></li><li><a href="lab/index.html">Experimental pages</a></li><li>A TVF brand</li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="product.html#size-guide">Size Guide</a></li><li><a href="shipping.html">Shipping &amp; Delivery</a></li><li><a href="returns.html">Returns, Exchange &amp; Refunds</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="about.html">About Pradhan</a></li><li><a href="about.html#enquire">Bulk &amp; Office Gifting</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="lab/index.html">Experimental pages</a></li></ul></div>
     <div><h3>Stay in the loop</h3><form class="news"><input type="email" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form></div>
   </div>
-  <div class="legal">{LOGO}<span>© 2026 Pradhan by Panchayat · A TVF brand · Preview: sample products and prices</span></div>
+  <div class="legal">{LOGO}<span>© 2026 Pradhan by Panchayat · A TVF brand{' · Preview: sample products and prices' if PREVIEW else ''}</span></div>
 </footer>
 <nav class="mbar" aria-label="Quick">{mb}</nav>
 <div class="scrim" id="scrim" data-close></div>
@@ -180,6 +186,12 @@ INTRO_PHULERA = f'''<div id="intro" role="region" aria-label="Welcome to Pradhan
 
 def page(fname, title, desc, active, body, preload='', intro=None, base=None, badge=''):
     h = head(title, desc, preload)
+    url = SITE + ('' if fname == 'index.html' else fname)
+    # product.html is one file for every product, so pages.js writes its canonical per ?id
+    seo = ('<meta name="robots" content="noindex">\n' if fname.startswith('lab/') or fname == '404.html' else '' if fname == 'product.html' else f'<link rel="canonical" href="{url}">\n') + \
+        f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Pradhan by Panchayat">\n<meta property="og:title" content="{title}">\n' \
+        f'<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}assets/img/banner.webp">\n<meta name="twitter:card" content="summary_large_image">\n'
+    h = h.replace('</head>', seo + '</head>', 1)
     if base:
         h = h.replace('<head>\n', f'<head>\n<base href="{base}">\n', 1)
     html = h + '<body>\n' + badge + ((INTRO if intro is None else intro) if active == 'home' else '') + header(active) + body + footer(active)
@@ -284,6 +296,80 @@ ABOUT = '''<main id="main">
 </main>
 '''
 
+C = CONTACT
+# Policy pages. Drafted to Razorpay's activation checklist; TVF legal must review before launch.
+INFO = [
+    ('contact.html', 'Contact Us', 'How to reach Pradhan by Panchayat customer care.', 'Contact <b>us</b>', f'''
+<p>Questions about a size, a gift or an order? Write to us or call, and a real person will answer.</p>
+<h2>Customer care</h2>
+<ul><li>Email: {C['email']}</li><li>Phone: {C['phone']}</li><li>Hours: {C['hours']}</li></ul>
+<h2>Bulk and office gifting</h2>
+<p>For weddings, festivals and corporate orders, use the <a href="about.html#enquire">gifting enquiry</a> or email us.</p>
+<h2>Registered office</h2>
+<p>{C['entity']}<br>{C['address']}<br>GSTIN: {C['gstin']}</p>'''),
+    ('shipping.html', 'Shipping & Delivery', 'Delivery times, charges and tracking for Pradhan by Panchayat orders.', 'Shipping &amp; <b>delivery</b>', f'''
+<h2>Where we deliver</h2>
+<p>We deliver to addresses across India. We do not ship outside India yet.</p>
+<h2>Charges</h2>
+<p>Delivery is free on every order.</p>
+<h2>How long it takes</h2>
+<ul><li>Orders are packed and handed to our courier within {TBC('1–2')} working days.</li><li>Metro cities usually receive orders in {TBC('3–5')} working days; other places in {TBC('5–8')} working days.</li><li>Pieces made to order or in small batches may take longer; the product page says so when they do.</li></ul>
+<h2>Tracking</h2>
+<p>Once your order ships, we email and message you the courier name and tracking number.</p>
+<h2>Gift orders</h2>
+<p>Gift orders can go straight to the person you are gifting. If you choose to hide prices, the invoice in the parcel shows no prices; your own copy with prices is emailed to you.</p>
+<h2>Questions</h2>
+<p>Write to {C['email']} with your order number.</p>'''),
+    ('returns.html', 'Returns, Exchange & Refunds', 'Size exchange, returns, cancellations and refunds at Pradhan by Panchayat.', 'Returns, exchange <b>&amp; refunds</b>', f'''
+<h2>Size exchange</h2>
+<p>If the size is not right, you can exchange it within 15 days of delivery. The piece must be unworn and unwashed, with its tags. Gift orders can be exchanged by the person who received them.</p>
+<h2>Returns</h2>
+<p>If a piece arrives damaged, defective or is not what you ordered, tell us within {TBC('7')} days of delivery with a photo, and we will collect it and send a replacement or a full refund.</p>
+<p>Gift sets, items with personalisation and innerwear cannot be returned unless they arrive damaged.</p>
+<h2>Cancellations</h2>
+<p>You can cancel an order any time before it ships by emailing {C['email']} with your order number. Once shipped, it can be returned under the policy above.</p>
+<h2>Refunds</h2>
+<p>Approved refunds go back to the original payment method (UPI, card, net banking or wallet) through Razorpay within {TBC('5–7')} working days of approval. Your bank may take a few more days to show it.</p>
+<h2>How to start</h2>
+<p>Email {C['email']} or call {C['phone']} with your order number.</p>'''),
+    ('terms.html', 'Terms & Conditions', 'Terms of use and sale for the Pradhan by Panchayat website.', 'Terms <b>&amp; conditions</b>', f'''
+<p>This website is run by {C['entity']} ("we", "us"). By using it or placing an order, you agree to these terms.</p>
+<h2>Products and prices</h2>
+<p>Prices are in Indian rupees and include all taxes. Handmade pieces vary slightly in colour, weave and finish; this is part of their character and is not a defect. We may correct errors in prices or descriptions, and if an error affects your order we will tell you before it ships and offer a full refund.</p>
+<h2>Orders and payment</h2>
+<p>An order is confirmed when payment succeeds and we send a confirmation. Payments are processed by Razorpay; we do not see or store your card or bank details. We may cancel an order if an item is out of stock or the order looks fraudulent, and will refund any amount paid in full.</p>
+<h2>Delivery, returns and refunds</h2>
+<p>See our <a href="shipping.html">Shipping &amp; Delivery</a> and <a href="returns.html">Returns, Exchange &amp; Refunds</a> policies, which are part of these terms.</p>
+<h2>Content and trademarks</h2>
+<p>Panchayat, its characters and stills belong to The Viral Fever (TVF) and are used with permission. All other content on this site belongs to us. Please do not copy it without written permission.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, our liability for any order is limited to the amount you paid for it.</p>
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of India. Courts in {TBC('Mumbai')} have jurisdiction.</p>
+<h2>Contact</h2>
+<p>{C['entity']}, {C['address']}. Email {C['email']}.</p>'''),
+    ('privacy.html', 'Privacy Policy', 'How Pradhan by Panchayat collects, uses and protects your personal data.', 'Privacy <b>policy</b>', f'''
+<p>This policy explains what personal data {C['entity']} collects through this website and how we use it, in line with India’s Digital Personal Data Protection Act, 2023.</p>
+<h2>What we collect</h2>
+<ul><li><b>When you order:</b> name, phone, email, delivery address, and gift message if you add one.</li><li><b>When you pay:</b> Razorpay processes your payment. We receive only the payment status and a reference, never your full card or bank details.</li><li><b>When you browse:</b> your bag and wishlist are saved in your own browser, not on our servers. We use privacy-friendly analytics that count visits without cookies or tracking you across sites.</li><li><b>When you write to us:</b> whatever you choose to share in your email or enquiry.</li></ul>
+<h2>How we use it</h2>
+<p>To deliver your order, send order and delivery updates, handle exchanges and refunds, answer your questions, keep GST records the law requires, and, only if you sign up, send our letters.</p>
+<h2>Who we share it with</h2>
+<p>Only the services that help us fulfil your order: Razorpay (payments), our courier partners (delivery), our email provider (order emails) and our hosting and database providers. We never sell your data.</p>
+<h2>How long we keep it</h2>
+<p>Order records are kept for as long as tax law requires (currently 8 years). Newsletter details are kept until you unsubscribe.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete your personal data, or withdraw consent for marketing, by emailing {C['email']}. Our grievance officer is {TBC('Name')}, reachable at the same address; we respond within 30 days.</p>
+<h2>Changes</h2>
+<p>If we change this policy, we will update this page and the date below.</p>
+<p><small>Last updated: {TBC('launch date')}</small></p>'''),
+]
+
+
+def info(fname, title, desc, h1, body):
+    page(fname, f'{title} | Pradhan by Panchayat', desc, '', f'<main id="main"><article class="info"><h1>{h1}</h1>{body}</article></main>\n')
+
+
 if __name__ == '__main__':
     pre = INTRO_HEAD + f'''<link rel="stylesheet" href="assets/css/intro.css?v={ver('assets/css/intro.css')}">
 <script src="assets/js/intro.js?v={ver('assets/js/intro.js')}" defer></script>
@@ -310,4 +396,16 @@ if __name__ == '__main__':
     page('shop.html', 'Shop All | Pradhan by Panchayat', 'Shop handmade kurtas, shirts, Nehru jackets, half sweaters, pajamas and gift sets.', 'new', SHOP)
     page('product.html', 'Product | Pradhan by Panchayat', 'Handmade by village artisans.', '', PRODUCT)
     page('about.html', 'About | Pradhan by Panchayat', 'Why we are called Pradhan, and how every thread has a village.', '', ABOUT)
+    for args in INFO:
+        info(*args)
+    page('404.html', 'Page not found | Pradhan by Panchayat', 'This page is not in Phulera.', '', '<main id="main"><article class="info"><h1>Page <b>not found</b></h1><p>Even Sachiv ji could not find this file. <a href="store.html">Go to the store</a> or <a href="shop.html">shop all</a>.</p></article></main>\n')
+    # 404.html sits at the site root and may be served for any path, so make its links absolute
+    p404 = ROOT / '404.html'
+    p404.write_text(p404.read_text(encoding='utf-8').replace('<head>\n', f'<head>\n<base href="{SITE}">\n', 1), encoding='utf-8')
+    ids = re.findall(r"id: '([a-z0-9-]+)', name:", (ROOT / 'assets/js/data.js').read_text(encoding='utf-8'))
+    urls = ['', 'store.html', 'shop.html', 'about.html'] + [f for f, *_ in INFO] + [f'product.html?id={i}' for i in ids]
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nDisallow: /lab/\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
+    print('built sitemap.xml', len(urls), 'urls; robots.txt')
     _ = quote
