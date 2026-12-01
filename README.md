@@ -14,7 +14,8 @@ Static storefront for the clothing line from TVF's Panchayat. Layout modelled on
 - Shared header, footer, bag and opening screen live in `build.py`. After editing it or anything in `assets/`, run `python build.py` to regenerate the pages (CSS and JS are cache-busted automatically).
 - Opening screen (live): `assets/js/intro.js`, `assets/css/intro.css`, `assets/img/intro-*`.
 - Phulera walk (experimental): `lab/phulera/intro.js` (stops, text and hotspots are in `STOPS` at the top), `lab/phulera/intro.css`, `assets/img/op/`; `INTRO_PHULERA` in `build.py`. It is 2D canvas only, with no libraries; the scripts that made its images are kept outside the site in `../local-backups/opening-plates-2026-11-06/`. Lab pages use `<base href>` so they share the store's files.
-- Product data: `assets/js/data.js` (sample products and prices).
+- Product data: `assets/js/data.js` (sample products and prices). `build.py` also writes `supabase/seed.sql` from it.
+- Checkout backend (Supabase Edge Functions + Razorpay): `supabase/`, see `supabase/README.md`. Not deployed yet; the bag's Checkout button is not wired to it yet.
 - Image credits: `IMAGE-SOURCES.md`.
 - Local preview: `python -m http.server 5173`, then open http://localhost:5173
 
