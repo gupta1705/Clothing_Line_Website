@@ -2,7 +2,6 @@ import re
 """Pradhan by Panchayat: builds the static pages from shared partials. Run: python build.py"""
 import hashlib
 from pathlib import Path
-from urllib.parse import quote
 
 ROOT = Path(__file__).parent
 # shortcut: GitHub Pages address, swap for the real domain when it is bought (canonical, OG and sitemap use it)
@@ -391,10 +390,9 @@ if __name__ == '__main__':
     # 404.html sits at the site root and may be served for any path, so make its links absolute
     p404 = ROOT / '404.html'
     p404.write_text(p404.read_text(encoding='utf-8').replace('<head>\n', f'<head>\n<base href="{SITE}">\n', 1), encoding='utf-8')
-    ids = re.findall(r"id: '([a-z0-9-]+)', name:", (ROOT / 'assets/js/data.js').read_text(encoding='utf-8'))
+    ids = re.findall(r"id: '([a-z0-9-]+)', name:", (ROOT / 'assets/js/data.js').read_text(encoding='utf-8').split('PBP.products')[1])
     urls = ['', 'store.html', 'shop.html', 'about.html'] + [f for f, *_ in INFO] + [f'product.html?id={i}' for i in ids]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nDisallow: /lab/\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
     print('built sitemap.xml', len(urls), 'urls; robots.txt')
-    _ = quote

@@ -16,7 +16,6 @@ Static storefront for the clothing line from TVF's Panchayat. Layout modelled on
 - Phulera walk (experimental): `lab/phulera/intro.js` (stops, text and hotspots are in `STOPS` at the top), `lab/phulera/intro.css`, `assets/img/op/`; `INTRO_PHULERA` in `build.py`. It is 2D canvas only, with no libraries; the scripts that made its images are kept outside the site in `../local-backups/opening-plates-2026-11-06/`. Lab pages use `<base href>` so they share the store's files.
 - Product data: `assets/js/data.js` (sample products and prices).
 - Image credits: `IMAGE-SOURCES.md`.
-- `v2/` only forwards old links to the main address.
 - Local preview: `python -m http.server 5173`, then open http://localhost:5173
 
 ---

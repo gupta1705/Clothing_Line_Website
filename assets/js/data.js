@@ -56,25 +56,5 @@ PBP.products = [
     craft: 'Khadi kurta, Nehru jacket and gamchha, wrapped in handmade paper with a handwritten note.', fit: 'Pick his kurta size. Easy exchange if it doesn’t fit.' }
 ];
 
-/* Where can you wear it? (brand suitability guide, not reviews) */
-PBP.wear = [
-  { id: 'office', name: 'Panchayat Office', note: 'Long seated hours, a little dignity' },
-  { id: 'shaadi', name: 'Shaadi & Pooja', note: 'Festive, photographed, hugged a lot' },
-  { id: 'chaupal', name: 'Chaupal Evenings', note: 'Tea, gossip and a long walk home' },
-  { id: 'travel', name: 'Travel', note: 'Train journeys and bike rides to Phulera' }
-];
-
-PBP.colourIcon = (k) => {
-  const s = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  const d = {
-    pot: '<path d="M22 14h20M24 14c0 6-12 10-12 24a20 20 0 0 0 40 0c0-14-12-18-12-24"/><path d="M14 36h36"/>',
-    drop: '<path d="M32 8C24 22 16 30 16 40a16 16 0 0 0 32 0c0-10-8-18-16-32Z"/><path d="M24 42a8 8 0 0 0 8 8"/>',
-    sun: '<circle cx="32" cy="32" r="11"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"/>',
-    leaf: '<path d="M52 10C26 10 12 22 12 40c0 5 1.6 9 4 12 3-14 12-22 24-27-11 7-18 16-21 29 3 1.4 6.3 2 10 2 16 0 23-17 23-46Z"/>',
-    wheel: '<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="5"/><path d="M32 10v17M32 37v17M10 32h17M37 32h17M16.4 16.4l12 12M35.6 35.6l12 12M16.4 47.6l12-12M35.6 28.4l12-12"/>'
-  };
-  return s + d[k] + '</svg>';
-};
-
 PBP.inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
 PBP.byId = (id) => PBP.products.find((p) => p.id === id);
