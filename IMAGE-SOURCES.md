@@ -48,7 +48,6 @@ Not photographs:
 
 Products are named after the characters' on-screen outfits and use the stills as placeholders until real product photography is supplied.
 
-The experimental 3D office (`lab/office-3d/`) uses licensed CC-BY garment models and CC0 Poly Haven materials; their credits are in `lab/office-3d/assets/models/README.models.md` and `lab/office-3d/assets/models/office-materials/README.md`.
 
 ## Phulera Starter ring (`lab/phulera-start/`), 18 November 2026
 

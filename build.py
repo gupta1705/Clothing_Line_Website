@@ -274,7 +274,6 @@ LAB = '''<main id="main">
     <div class="lab-grid">
       <a class="lab-card" href="index.html"><img src="assets/img/ring/r02.webp" alt="Sachiv ji, seen from above" loading="lazy" style="background:#f6efe2;object-fit:contain"><span class="lab-tag live">Live: the main page</span><b>Phulera Starter</b><span>A ring of Phulera looks seen from above; the front look opens a printed panchayat bill. Store opens the office almirah as the store loads.</span></a>
       <a class="lab-card" href="lab/phulera/index.html"><img src="assets/img/op/1b-m.webp" alt="The Panchayat almirah open, full of kurtas" loading="lazy" width="1200" height="811"><span class="lab-tag">Experimental · 6 Nov 2026</span><b>Phulera walk</b><span>Five stops opened by a fluid reveal: the almirah full of kurtas, clothes on the tanki, the repainted slogan wall, the lauki gift, Pradhan ji. 2D only.</span></a>
-      <a class="lab-card" href="lab/office-3d/index.html"><img src="assets/img/g-office.webp" alt="The Panchayat office" loading="lazy"><span class="lab-tag">Experimental · 6 Nov 2026 · heavy</span><b>3D Panchayat office</b><span>A live Three.js model of the office with a clickable almirah and 3D garments. Downloads about 35 MB, so it is slow on phones and mobile data.</span></a>
       <a class="lab-card" href="store.html"><img src="assets/img/intro-a-sm.webp" alt="Pradhan ji in aviators" loading="lazy" style="background:#f6efe2"><span class="lab-tag live">Live on the store page</span><b>Pradhan ji reveal</b><span>The store's opening: hover over Pradhan ji and his aviators come off.</span></a>
     </div>
   </section>
@@ -382,16 +381,6 @@ if __name__ == '__main__':
 <script src="lab/phulera/intro.js?v={ver('lab/phulera/intro.js')}" defer></script>
 '''
     page('lab/phulera/index.html', 'Experimental: Phulera walk | Pradhan by Panchayat', 'Experimental opening: a fluid walk through Phulera.', 'home', HOME, pre_p, intro=INTRO_PHULERA, base='../../', badge=badge)
-    # the 3D office is kept exactly as it was built on 6 November, re-pointed at its own folder
-    src = (ROOT / 'lab/office-3d/source-index.txt').read_text(encoding='utf-8')
-    src = src.replace('<head>\n', '<head>\n<base href="../../">\n', 1)
-    src = re.sub(r'(href|src)="assets/(js/vendor/|js/intro|css/intro)', r'\1="lab/office-3d/assets/\2', src)
-    src = src.replace('<link rel="stylesheet" href="lab/office-3d/assets/css/intro.css', '<link rel="stylesheet" href="lab/office-3d/assets/css/intro.css', 1)
-    src = src.replace('<p class="intro-eyebrow">STEP INSIDE THE WORLD OF PANCHAYAT</p><h2 id="intro-title">Every thread has a <em>village.</em></h2><p id="intro-description">Yeh Phulera hai. Make yourself at home.</p>', '<h2 id="intro-title"><span>Yeh <b>Phulera</b></span><span>hai. <b>Aaiye.</b></span></h2><p id="intro-description">The Panchayat office, in 3D. Open the almirah, or see what Sachiv ji left at his desk.</p>', 1)
-    src = src.replace('<span aria-hidden="true">↔</span> Move around. Pick a place. Find your piece.', '<span aria-hidden="true">↔</span> Drag to look around. Pick a place.', 1)
-    src = src.replace('<title>', '<title>Experimental: 3D office | ', 1).replace('<body>\n', '<body>\n' + badge, 1)
-    (ROOT / 'lab/office-3d/index.html').write_text(src, encoding='utf-8')
-    print('built lab/office-3d/index.html')
     page('lab/index.html', 'Experimental pages | Pradhan by Panchayat', 'Openings we tried for the Pradhan by Panchayat site.', '', LAB, base='../')
     page('shop.html', 'Shop All | Pradhan by Panchayat', 'Shop handmade kurtas, shirts, Nehru jackets, half sweaters, pajamas and gift sets.', 'new', SHOP)
     page('product.html', 'Product | Pradhan by Panchayat', 'Handmade by village artisans.', '', PRODUCT)
