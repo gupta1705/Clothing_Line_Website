@@ -1,5 +1,13 @@
 # Pradhan by Panchayat
 
+<!-- header:recruiter -->
+![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+[![Live](https://img.shields.io/badge/Live-GitHub%20Pages-7A3B1E)](https://gupta1705.github.io/Clothing_Line_Website/)
+
+![Pradhan by Panchayat storefront](docs/screenshot.png)
+
 Static storefront for the clothing line from TVF's Panchayat. Layout modelled on snitch.com, in a rustic cream palette, opening on a landonorris.com-style hover reveal of Pradhan ji. Experimental openings live under `lab/` (list at `lab/index.html`): the Phulera walk (`lab/phulera/`).
 
 - Pages: `index.html`, `shop.html`, `product.html?id=...`, `about.html`
@@ -10,3 +18,7 @@ Static storefront for the clothing line from TVF's Panchayat. Layout modelled on
 - Image credits: `IMAGE-SOURCES.md`.
 - `v2/` only forwards old links to the main address.
 - Local preview: `python -m http.server 5173`, then open http://localhost:5173
+
+---
+
+<sub>Built for The Viral Fever (TVF). Code shared with permission; all rights reserved by TVF.</sub>
