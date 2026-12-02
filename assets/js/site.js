@@ -29,8 +29,18 @@
     $$('[data-wcount]').forEach((el) => { el.textContent = wish.length; el.dataset.n = wish.length; });
   };
 
+  /* Search matching shared by the search panel and the shop: every typed word must appear somewhere */
+  PBP.match = (p, q) => {
+    if (!q) return true;
+    const hay = [p.name, p.line, p.cat, PBP.categories.find((c) => c.id === p.cat)?.name, PBP.colours.find((c) => c.id === p.colour)?.name].join(' ').toLowerCase();
+    return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
+  };
+  const picks = (n) => [...PBP.products.filter((p) => p.tag === 'Bestseller'), ...PBP.products.filter((p) => p.tag !== 'Bestseller')].slice(0, n);
+  const mini = (p) => `<a class="mini" href="product.html?id=${p.id}"><img src="${img(p.img)}" alt="" width="56" height="74" loading="lazy"><span>${p.name}<b>${PBP.inr(p.price)}</b></span></a>`;
+
   /* Cart */
   let cart = store.get(CK, []);
+  let removed = null, undoT;
   const save = () => { store.set(CK, cart); renderCart(); };
   PBP.add = (it) => {
     const key = it.id + '|' + it.size; const hit = cart.find((c) => c.key === key);
@@ -46,10 +56,12 @@
     });
     lastN = n;
     const list = $('#cart-items'); if (!list) return;
-    list.innerHTML = cart.length ? cart.map((c, i) => `<div class="ci"><img src="${img(c.img)}" alt="" width="72" height="110" loading="lazy">
+    const undo = removed ? `<div class="undo" role="status">Removed ${removed.item.name}<button type="button" data-undo>Undo</button></div>` : '';
+    const foot = $('#drawer footer'); if (foot) foot.hidden = !cart.length;
+    list.innerHTML = undo + (cart.length ? cart.map((c, i) => `<div class="ci"><img src="${img(c.img)}" alt="" width="72" height="110" loading="lazy">
       <div><div class="n">${c.name}</div><div class="m">Size ${c.size} · ${PBP.inr(c.price)}</div><button class="rm" data-rm="${i}">Remove</button></div>
       <div class="qty"><button data-dq="${i}" data-d="-1" aria-label="Decrease">−</button><input value="${c.qty}" readonly aria-label="Quantity"><button data-dq="${i}" data-d="1" aria-label="Increase">+</button></div></div>`).join('')
-      : '<p class="empty">Your bag is empty</p>';
+      : `<div class="empty"><p>Your bag is empty</p><a class="btn" href="shop.html">Start shopping</a><p class="empty-k">Most loved in Phulera</p>${picks(3).map(mini).join('')}</div>`);
     $('#cart-sub').textContent = PBP.inr(cart.reduce((a, c) => a + c.qty * c.price, 0));
   }
   /* Panels (menu, bag, search): page scroll locks behind them, focus moves in, Tab stays inside, focus returns on close */
@@ -69,6 +81,12 @@
     panel = null; if (!swap) opener = null;
   };
   PBP.openCart = () => open('drawer');
+  PBP.open = open;
+  function removeAt(i) {
+    removed = { item: cart[i], i }; cart.splice(i, 1); clearTimeout(undoT);
+    undoT = setTimeout(() => { removed = null; renderCart(); }, 5000);
+    save(); $('[data-undo]')?.focus();
+  }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeAll(); $$('.pc.picking').forEach((c) => c.classList.remove('picking')); }
     if (e.key === 'Tab' && panel) {
@@ -88,10 +106,11 @@
   }, true);
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-rm],[data-dq],[data-open-cart],[data-close],[data-search],[data-menu],[data-checkout],[data-wish],[data-wishlist],[data-quick],[data-qs],[data-soon]');
+    const t = e.target.closest('[data-rm],[data-dq],[data-undo],[data-open-cart],[data-close],[data-search],[data-menu],[data-checkout],[data-wish],[data-wishlist],[data-quick],[data-qs],[data-soon]');
     if (!t) { $$('.pc.picking').forEach((c) => c.classList.remove('picking')); return; }
-    if (t.dataset.rm != null) { cart.splice(+t.dataset.rm, 1); save(); }
-    else if (t.dataset.dq != null) { const c = cart[+t.dataset.dq]; c.qty = Math.max(1, c.qty + +t.dataset.d); save(); }
+    if (t.dataset.rm != null) removeAt(+t.dataset.rm);
+    else if (t.dataset.dq != null) { const i = +t.dataset.dq, c = cart[i]; if (c.qty + +t.dataset.d < 1) removeAt(i); else { c.qty += +t.dataset.d; save(); } }
+    else if (t.hasAttribute('data-undo')) { if (removed) { cart.splice(Math.min(removed.i, cart.length), 0, removed.item); removed = null; clearTimeout(undoT); save(); $('#cart-items .ci')?.querySelector('button')?.focus(); } }
     else if (t.hasAttribute('data-open-cart')) { e.preventDefault(); open('drawer'); }
     else if (t.hasAttribute('data-close')) closeAll();
     else if (t.hasAttribute('data-search')) { e.preventDefault(); open('search'); setTimeout(() => $('#search-q')?.focus(), 150); }
@@ -116,6 +135,22 @@
     else if (t.hasAttribute('data-soon')) { e.preventDefault(); PBP.toast(t.dataset.soon); }
   });
   addEventListener('storage', (e) => { if (e.key === WK) { wish = store.get(WK, []); PBP.syncWish(); } if (e.key === CK) { cart = store.get(CK, []); renderCart(); } });
+
+  const sq = $('#search-q'), sres = $('#sres');
+  if (sq && sres) {
+    const POP = ['Kurta', 'Half sweater', 'Nehru jacket', 'Check shirt', 'Gift box'];
+    const drawS = () => {
+      const q = sq.value.trim();
+      if (!q) { sres.innerHTML = `<p class="sres-k">Popular searches</p><div class="sres-pop">${POP.map((w) => `<button type="button" data-pop="${w}">${w}</button>`).join('')}</div><p class="sres-k">Most loved</p><div class="sres-list">${picks(3).map(mini).join('')}</div>`; return; }
+      const hits = PBP.products.filter((p) => PBP.match(p, q));
+      sres.innerHTML = hits.length
+        ? `<p class="sres-k">${hits.length} piece${hits.length === 1 ? '' : 's'}</p><div class="sres-list">${hits.slice(0, 6).map(mini).join('')}</div>${hits.length > 6 ? `<a class="lnk" href="shop.html?q=${encodeURIComponent(q)}">See all ${hits.length}</a>` : ''}`
+        : `<p class="sres-k">No pieces match “${q.replace(/[<>&"]/g, '')}”</p><div class="sres-pop">${POP.map((w) => `<button type="button" data-pop="${w}">${w}</button>`).join('')}</div>`;
+    };
+    sq.addEventListener('input', drawS);
+    sres.addEventListener('click', (e) => { const b = e.target.closest('[data-pop]'); if (b) { sq.value = b.dataset.pop; drawS(); sq.focus(); } });
+    drawS();
+  }
 
   const gift = store.get(GK, {});
   $$('[data-gift]').forEach((el) => {

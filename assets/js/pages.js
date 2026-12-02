@@ -8,7 +8,7 @@
   /* ---------- Shop ---------- */
   const grid = $('#shop-grid');
   if (grid) {
-    const st = { cat: qs.get('c') || '', edit: qs.get('edit') || '', q: (qs.get('q') || '').toLowerCase(), wish: qs.has('wish'), sort: 'rec' };
+    const st = { cat: qs.get('c') || '', edit: qs.get('edit') || '', q: (qs.get('q') || '').toLowerCase(), wish: qs.has('wish'), sort: 'rec', sizes: new Set(), cols: new Set(), price: '' };
     const links = $('#links');
     const edits = [['Phulera Everyday', 'Phulera Drops'], ['Pradhan Office Edit', 'Office Edit'], ['Festive Edit', 'Festive Edit'], ['Loom Fresh', 'Loom Fresh'], ['Gifting', 'Shaadi Gifting']];
     links.innerHTML = `<button data-k="all" aria-pressed="${!st.cat && !st.edit && !st.wish}">All</button>`
@@ -23,21 +23,61 @@
       render();
     });
     $('#sort').addEventListener('change', (e) => { st.sort = e.target.value; render(); });
+
+    /* filter panel: size, colour and price; results update behind it as you pick */
+    const PRICES = [['u1500', 'Under ₹1,500', (n) => n < 1500], ['1500', '₹1,500 to ₹2,499', (n) => n >= 1500 && n < 2500], ['2500', '₹2,500 to ₹3,999', (n) => n >= 2500 && n < 4000], ['4000', '₹4,000 and above', (n) => n >= 4000]];
+    const allSizes = [...new Set(PBP.products.flatMap((p) => p.sizes))];
+    const usedCols = PBP.colours.filter((c) => PBP.products.some((p) => p.colour === c.id));
+    const fg = $('#fgroups');
+    fg.innerHTML = `<fieldset><legend>Size</legend><div class="fopts">${allSizes.map((s) => `<button type="button" data-fs="${s}" aria-pressed="false">${s}</button>`).join('')}</div></fieldset>
+      <fieldset><legend>Colour</legend><div class="fopts">${usedCols.map((c) => `<button type="button" data-fc="${c.id}" aria-pressed="false"><i style="background:${c.hex}"></i>${c.name}</button>`).join('')}</div></fieldset>
+      <fieldset><legend>Price</legend><div class="fopts col">${PRICES.map(([id, n]) => `<button type="button" data-fp="${id}" aria-pressed="false">${n}</button>`).join('')}</div></fieldset>`;
+    const syncF = () => {
+      $$('[data-fs]', fg).forEach((b) => b.setAttribute('aria-pressed', st.sizes.has(b.dataset.fs)));
+      $$('[data-fc]', fg).forEach((b) => b.setAttribute('aria-pressed', st.cols.has(b.dataset.fc)));
+      $$('[data-fp]', fg).forEach((b) => b.setAttribute('aria-pressed', st.price === b.dataset.fp));
+      const n = st.sizes.size + st.cols.size + (st.price ? 1 : 0);
+      $('.fct').textContent = n ? ` (${n})` : '';
+    };
+    const toggle = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
+    fg.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.fs) toggle(st.sizes, b.dataset.fs);
+      if (b.dataset.fc) toggle(st.cols, b.dataset.fc);
+      if (b.dataset.fp) st.price = st.price === b.dataset.fp ? '' : b.dataset.fp;
+      syncF(); render();
+    });
+    const clearF = () => { st.sizes.clear(); st.cols.clear(); st.price = ''; syncF(); render(); };
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-filters]')) PBP.open('filters');
+      if (e.target.closest('[data-fclear]')) clearF();
+    });
+
+    /* empty states: say why, give a way out, and show a few pieces */
+    const picks = () => PBP.products.slice(0, 4).map(PBP.card).join('');
+    const empty = (msg, sub, action) => `<div class="none"><p class="nt">${msg}</p><p>${sub}</p>${action}</div><p class="none-k">You might like</p>${picks()}`;
+
     function render() {
       const wish = (() => { try { return JSON.parse(localStorage.getItem('pbp2-wish')) || []; } catch { return []; } })();
-      let list = PBP.products.filter((p) => (!st.cat || p.cat === st.cat) && (!st.edit || p.line === st.edit) && (!st.wish || wish.includes(p.id)) &&
-        (!st.q || (p.name + ' ' + p.line + ' ' + p.cat).toLowerCase().includes(st.q)));
+      const pr = PRICES.find(([id]) => id === st.price);
+      let list = PBP.products.filter((p) => (!st.cat || p.cat === st.cat) && (!st.edit || p.line === st.edit) && (!st.wish || wish.includes(p.id)) && PBP.match(p, st.q)
+        && (!st.sizes.size || p.sizes.some((s) => st.sizes.has(s))) && (!st.cols.size || st.cols.has(p.colour)) && (!pr || pr[2](p.price)));
       if (st.sort === 'lo') list.sort((a, b) => a.price - b.price);
       if (st.sort === 'hi') list.sort((a, b) => b.price - a.price);
       const c = PBP.categories.find((x) => x.id === st.cat);
-      $('#title').textContent = st.wish ? 'Wishlist' : st.q ? `“${st.q}”` : c ? c.name : st.edit || 'Shop All';
+      $('#title').textContent = st.wish ? 'Wishlist' : st.q ? `“${st.q}”` : c ? c.name : (edits.find(([id]) => id === st.edit) || [])[1] || st.edit || 'Shop All';
       $('#count').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
-      grid.innerHTML = list.length ? list.map(PBP.card).join('') : `<p class="none">${st.wish ? 'Nothing saved yet' : 'Nothing here yet'}</p>`;
+      const filtered = st.sizes.size || st.cols.size || st.price;
+      grid.innerHTML = list.length ? list.map(PBP.card).join('')
+        : filtered ? empty('Nothing matches these filters', 'Try fewer sizes or colours, or a wider price.', '<button class="btn" type="button" data-fclear>Clear filters</button>')
+        : st.wish ? empty('Nothing saved yet', 'Tap the heart on any piece to keep it here.', '<a class="btn" href="shop.html">Shop all</a>')
+        : st.q ? empty(`No pieces match “${st.q}”`, 'Try kurta, shirt, sweater or gift.', '<a class="btn" href="shop.html">Shop all</a>')
+        : empty('Nothing here yet', 'New pieces are on the loom.', '<a class="btn" href="shop.html">Shop all</a>');
+      const fs = $('[data-fshow]'); if (fs) fs.textContent = `Show ${list.length} product${list.length === 1 ? '' : 's'}`;
       PBP.syncWish();
     }
-    render();
+    syncF(); render();
   }
-
   /* ---------- Product ---------- */
   const pdp = $('#pdp');
   if (pdp) {

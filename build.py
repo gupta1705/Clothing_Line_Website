@@ -76,7 +76,7 @@ def header(active):
   <h4>WOMEN</h4><a href="#" class="soon" data-soon="Women’s wear is coming soon">Coming soon<span>›</span></a>
   <h4>MORE</h4><a href="about.html">About Pradhan<span>›</span></a><a href="shop.html?wish=1">Wishlist<span>›</span></a><a href="lab/index.html">Experimental pages<span class="tag">LAB</span></a>
 </nav>
-<div class="search" id="search"><form action="shop.html" role="search"><input id="search-q" name="q" type="search" placeholder="Search for kurtas, shirts…" aria-label="Search products"><button class="btn" type="submit">Search</button><button class="ib" type="button" data-close aria-label="Close search">{I['close']}</button></form></div>
+<div class="search" id="search"><form action="shop.html" role="search"><input id="search-q" name="q" type="search" placeholder="Search for kurtas, shirts…" aria-label="Search products"><button class="btn" type="submit">Search</button><button class="ib" type="button" data-close aria-label="Close search">{I['close']}</button></form><div class="sres" id="sres" aria-live="polite"></div></div>
 '''
 
 
@@ -89,9 +89,9 @@ def footer(active):
         if k == 'menu':
             mb += f'<button data-menu{on}>{ic}{n}</button>'
         elif k == 'bag':
-            mb += f'<button data-open-cart{on}>{ic}{n}</button>'
+            mb += f'<button data-open-cart{on}>{ic}{n}<span class="ct" data-count></span></button>'
         elif k == 'wish':
-            mb += f'<button data-wishlist{on}>{ic}{n}</button>'
+            mb += f'<button data-wishlist{on}>{ic}{n}<span class="ct" data-wcount></span></button>'
         else:
             mb += f'<a href="{href}"{on}>{ic}{n}</a>'
     return f'''<footer class="foot">
@@ -234,7 +234,7 @@ HOME = f'''<main id="main">
 
   <a class="band" href="shop.html?edit=Gifting"><span class="a">Shaadi<br>gifting<br>is here</span><img src="assets/img/s-band.webp" alt="Pradhan ji in a check shirt" width="260" height="385" loading="lazy"><span class="b">Free<br>gift wrap</span></a>
 
-  <section class="edits">{''.join(f'<a class="edit" href="{h}"><img src="assets/img/{im}.webp" alt="" width="480" height="640" loading="lazy"><span class="t">{t}</span><span class="s">{s}</span></a>' for im, t, s, h in EDITS)}</section>
+  <section class="edits">{''.join(f'<a class="edit" href="{h}"><img src="assets/img/{im}.webp" alt="" width="480" height="640" loading="lazy"><span class="t">{t}</span><span class="s">{s}</span><span class="go">Shop now</span></a>' for im, t, s, h in EDITS)}</section>
 
   <section class="sec trend">
     <h2>Trending</h2>
@@ -249,14 +249,20 @@ STRIP = [('l-festive', 'New in', 'shop.html?edit=Phulera%20Everyday'), ('s-hero-
 
 SHOP = f'''<main id="main">
   <div class="strip">{''.join(f'<a href="{h}"><img src="assets/img/{im}.webp" alt="" width="720" height="400" loading="lazy"><span>{t}</span></a>' for im, t, h in STRIP)}</div>
-  <div class="links" id="links"></div>
+  <div class="links" id="links" role="group" aria-label="Categories and edits"></div>
   <div class="cards"><a href="shop.html?edit=Gifting" class="red"><span>Free gift wrap<br>this shaadi season</span></a><a href="about.html"><img src="assets/img/banner.webp" alt="" width="1200" height="800" loading="lazy"><span>Straight out of Phulera</span></a><a href="about.html#enquire"><img src="assets/img/g-office.webp" alt="" width="720" height="405" loading="lazy"><span>Office gifting</span></a></div>
   <section class="sec trend">
-    <div class="sortbar"><h2 id="title">Shop All</h2><span id="count" style="color:var(--muted);font-size:14px"></span>
-      <label style="margin-left:auto">Sort <select id="sort"><option value="rec">Recommended</option><option value="lo">Price low to high</option><option value="hi">Price high to low</option></select></label></div>
+    <div class="shead"><h2 id="title">Shop All</h2><span id="count"></span></div>
+    <div class="sortbar"><button class="fbtn" type="button" data-filters aria-controls="filters">Filter<span class="fct"></span></button>
+      <label class="sort"><span class="sr-only">Sort by</span><select id="sort"><option value="rec">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label></div>
     <div class="grid" id="shop-grid"></div>
   </section>
 </main>
+<aside class="drawer" id="filters" aria-label="Filters">
+  <header>Filter <button class="ib" data-close aria-label="Close filters">{I['close']}</button></header>
+  <div class="items fgroups" id="fgroups"></div>
+  <footer class="fact"><button class="btn ghost" type="button" data-fclear>Clear all</button><button class="btn" type="button" data-close data-fshow>Show products</button></footer>
+</aside>
 '''
 
 PRODUCT = '''<main id="main">
