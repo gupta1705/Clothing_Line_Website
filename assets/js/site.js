@@ -81,10 +81,10 @@
 
   /* The tapped product photo carries over into the product page (view transition); only one element may hold the name */
   const vtClear = () => $$('.ph img').forEach((im) => { im.style.viewTransitionName = ''; });
-  addEventListener('pageshow', () => { vtClear(); const m = $('.pgal .m img'); if (m) m.style.viewTransitionName = ''; });
+  addEventListener('pageshow', () => { vtClear(); const m = $('.pg:first-child img'); if (m) m.style.viewTransitionName = ''; });
   document.addEventListener('click', (e) => {
     const ph = e.target.closest('a.ph');
-    if (ph) { vtClear(); const m = $('.pgal .m img'); if (m) m.style.viewTransitionName = 'none'; const im = $('img', ph); if (im) im.style.viewTransitionName = 'pimg'; }
+    if (ph) { vtClear(); const m = $('.pg:first-child img'); if (m) m.style.viewTransitionName = 'none'; const im = $('img', ph); if (im) im.style.viewTransitionName = 'pimg'; }
   }, true);
 
   document.addEventListener('click', (e) => {
