@@ -200,7 +200,7 @@ def page(fname, title, desc, active, body, preload='', intro=None, base=None, ba
 
 
 HERO = [
-    ('s-hero-festive', '', '', 'fade'),
+    ('s-hero-festive', 'The <b>Gifting</b> <b>Edit</b>', 'w', 'fade', 'shop.html?edit=Gifting'),
     ('s-hero-pradhan', 'The <b>Half</b> <b>Sweater</b> Edit', 'lite', ''),
     ('s-hero-office', 'Every <b>thread</b> has a <b>village.</b>', 'w', 'fade'),
     ('s-hero-sachiv', 'The <b>Phulera</b> Drop', 'lite', ''),
@@ -210,11 +210,11 @@ HERO = [
 
 def hero():
     out = []
-    for k, (im, text, mode, cls) in enumerate(HERO):
+    for k, (im, text, mode, cls, *href) in enumerate(HERO):
         lazy = '' if k < 2 else ' loading="lazy"'
         pri = ' fetchpriority="high"' if k == 0 else ''
         t = f'<span class="t{" w" if mode == "w" else ""}">{text}</span>' if text else ''
-        out.append(f'<a class="hs {cls}{" lite" if mode == "lite" else ""}" href="shop.html"><img src="assets/img/{im}.webp" alt="" width="720" height="900"{lazy}{pri}>{t}</a>')
+        out.append(f'<a class="hs {cls}{" lite" if mode == "lite" else ""}" href="{href[0] if href else 'shop.html'}" draggable="false"><img src="assets/img/{im}.webp" alt="" width="720" height="900"{lazy}{pri}>{t}</a>')
     return ''.join(out)
 
 
@@ -224,7 +224,7 @@ EDITS = [('p-half-sweater', 'Half Sweater Season', 'Pradhan ji approved', 'shop.
 
 HOME = f'''<main id="main">
   <h1 class="sr-only">Pradhan by Panchayat: handmade menswear from Phulera</h1>
-  <section class="hero" aria-label="Featured edits"><div class="hero-track">{hero()}</div></section>
+  <section class="hero" aria-label="Featured edits"><div class="hero-track">{hero()}</div><div class="hero-dots"></div></section>
 
   <section class="sec">
     <h2 class="sh"><span class="lt">Shop by</span><b class="bd">Category</b></h2>

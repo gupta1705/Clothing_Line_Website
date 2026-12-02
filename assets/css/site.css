@@ -15,6 +15,8 @@
   --sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --deva: 'Tiro Devanagari Hindi', 'Nirmala UI', serif;
   --ease: cubic-bezier(.22, .8, .24, 1);
+  --t-fast: .2s;   /* hovers, presses, small state changes */
+  --t-slow: .45s;  /* panels, reveals, slides */
   --pad: 36px;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -307,8 +309,90 @@ svg.i { width: 24px; height: 24px; flex: none; }
 .menu, .mnav, .drawer .items, .dd-menu, .tabs, .ctabs, .track, .strip, .ctiles { scrollbar-width: none; -ms-overflow-style: none; }
 .menu::-webkit-scrollbar, .mnav::-webkit-scrollbar, .drawer .items::-webkit-scrollbar, .dd-menu::-webkit-scrollbar, .tabs::-webkit-scrollbar, .ctabs::-webkit-scrollbar, .track::-webkit-scrollbar, .strip::-webkit-scrollbar, .ctiles::-webkit-scrollbar { display: none; }
 
+/* ---------- Motion (polish phase 2): every state change uses --ease with --t-fast or --t-slow ---------- */
+/* buttons: colour eases, a press sinks slightly */
+.btn { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.btn:active { transform: scale(.98); }
+.btn.ghost:hover { background: var(--ink); color: var(--cream-text); }
+/* header and panel icons: a soft round wash on hover */
+.ib::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--tile); opacity: 0; transform: scale(.7); transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.ib:hover::before { opacity: 1; transform: none; }
+.ib > svg { position: relative; }
+/* text links: the underline draws in from the left */
+.fcols a, .foot .tags a, .legal a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--t-slow) var(--ease); }
+.fcols a:hover, .foot .tags a:hover { text-decoration: none; background-size: 100% 1px; }
+.menu a { transition: color var(--t-fast) var(--ease), padding var(--t-fast) var(--ease); }
+.menu a:hover { color: var(--accent); padding-left: 6px; }
+.lnk { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size var(--t-slow) var(--ease); }
+.lnk:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+/* images fade in once loaded (site.js adds .ld; only lazy images, so the hero's first paint is untouched) */
+.fi img[loading="lazy"] { opacity: 0; transition: opacity .6s var(--ease); }
+.fi img[loading="lazy"].ld { opacity: 1; }
+
+/* sections rise in once as they scroll into view (site.js adds .rv, then .in) */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.rv.in { opacity: 1; transform: none; }
+
+/* trending tabs: one underline slides between tabs */
+.tabs { position: relative; }
+.tabs button[aria-selected="true"] { border-bottom-color: transparent; }
+.tabs .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 1px; background: var(--ink); transform-origin: 0 0; transition: transform var(--t-slow) var(--ease); pointer-events: none; }
+.tabs button { transition: color var(--t-fast); }
+.tabs button:hover { color: var(--accent); }
+
+/* accordions: height eases open where the browser can animate to auto; the plus folds into a minus */
+.acc { interpolate-size: allow-keywords; }
+.acc details::details-content { height: 0; overflow: clip; transition: height var(--t-slow) var(--ease), content-visibility var(--t-slow) allow-discrete; }
+.acc details[open]::details-content { height: auto; }
+.acc summary::after { content: ''; width: 13px; height: 13px; flex: none; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: transform var(--t-slow) var(--ease), background-size var(--t-slow) var(--ease); }
+.acc details[open] summary::after { content: ''; transform: rotate(180deg); background-size: 100% 1.5px, 1.5px 0; }
+
+/* heart: fill eases in, and a saved heart pops */
+.heart svg path { transition: fill var(--t-fast) var(--ease); }
+.heart.pop svg { animation: pop .4s var(--ease); }
+@keyframes pop { 40% { transform: scale(1.3); } }
+/* bag count bumps when something is added */
+.ct.bump { animation: bump .5s var(--ease); }
+@keyframes bump { 30% { transform: scale(1.45); } }
+
+/* menu: links rise in one after another */
+.menu.open > * { animation: rise var(--t-slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 22ms + 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+html.lock { overflow: hidden; }
+@media (min-width: 901px) { .scrim { backdrop-filter: blur(3px); } }
+.scrim { transition: opacity var(--t-slow) var(--ease), visibility var(--t-slow); }
+
+/* hero: active slides drift out of a slow zoom; dots fill as a timer and advance the slider (site.js) */
+.hero-track { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hs img { transform: scale(1.06); transition: transform 6s cubic-bezier(.2, .6, .3, 1); -webkit-user-drag: none; }
+.hs.on img { transform: none; }
+.hs .t { transition: opacity .8s var(--ease) .2s, translate .8s var(--ease) .2s; }
+.hero.live .hs:not(.on) .t { opacity: 0; translate: 0 14px; }
+.hero-dots { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 2px; padding: 0 6px; z-index: 2; background: rgba(46, 31, 20, .35); }
+.hero-dots:empty { display: none; }
+@media (max-width: 900px) { .hs .t.w { bottom: 64px; } }  /* clear of the dots */
+.hero-dots button { width: 44px; height: 24px; padding: 0; border: 0; background: none; position: relative; }
+.hero-dots button::before, .hero-dots button::after { content: ''; position: absolute; left: 6px; right: 6px; top: 11px; height: 2px; background: rgba(251, 245, 234, .5); }
+.hero-dots button::after { background: var(--cream-text); transform: scaleX(0); transform-origin: 0 0; }
+.hero-dots button.on::after { animation: dot 5s linear forwards; }
+.hero:hover .hero-dots button.on::after, .hero:focus-within .hero-dots button.on::after { animation-play-state: paused; }
+@keyframes dot { to { transform: scaleX(1); } }
+
+/* page to page: a soft cross-fade; the header and bottom bar hold still, the product photo carries over */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.hdr { view-transition-name: hdr; }
+.mbar { view-transition-name: mbar; }
+.pgal .m img { view-transition-name: pimg; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: var(--ease); }
+::view-transition-group(pimg) { animation-duration: .5s; animation-timing-function: var(--ease); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .hs img { transform: none; }
+  .hero-dots button.on::after { transform: none; }  /* no timer runs, so show the current dot as full */
 }
 
 /* Experimental pages */
