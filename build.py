@@ -72,8 +72,8 @@ def header(active):
 <nav class="menu" id="menu" aria-label="Menu">
   <div class="top">{LOGO}<button class="ib" data-close aria-label="Close menu">{I['close']}</button></div>
   <h4>MEN</h4>{cats}<a href="shop.html">Shop All<span>›</span></a>
-  <h4>EDITS</h4><a href="shop.html?edit=Phulera%20Everyday">Phulera Drops<span class="tag">NEW</span></a><a href="shop.html?edit=Pradhan%20Office%20Edit">Office Edit<span>›</span></a><a href="shop.html?edit=Festive%20Edit">Festive Edit<span>›</span></a><a href="shop.html?edit=Gifting">Diwali Gifting<span class="tag">FREE WRAP</span></a>
-  <h4>WOMEN</h4><a href="#" class="soon" data-soon="Women’s wear is coming after Diwali">Coming after Diwali<span>›</span></a>
+  <h4>EDITS</h4><a href="shop.html?edit=Phulera%20Everyday">Phulera Drops<span class="tag">NEW</span></a><a href="shop.html?edit=Pradhan%20Office%20Edit">Office Edit<span>›</span></a><a href="shop.html?edit=Festive%20Edit">Festive Edit<span>›</span></a><a href="shop.html?edit=Gifting">Shaadi Gifting<span class="tag">FREE WRAP</span></a>
+  <h4>WOMEN</h4><a href="#" class="soon" data-soon="Women’s wear is coming soon">Coming soon<span>›</span></a>
   <h4>MORE</h4><a href="about.html">About Pradhan<span>›</span></a><a href="shop.html?wish=1">Wishlist<span>›</span></a><a href="lab/index.html">Experimental pages<span class="tag">LAB</span></a>
 </nav>
 <div class="search" id="search"><form action="shop.html" role="search"><input id="search-q" name="q" type="search" placeholder="Search for kurtas, shirts…" aria-label="Search products"><button class="btn" type="submit">Search</button><button class="ib" type="button" data-close aria-label="Close search">{I['close']}</button></form></div>
@@ -101,7 +101,7 @@ def footer(active):
     <p>Pradhan by Panchayat is the clothing line from TVF’s Panchayat: kurtas, Nehru jackets, half sweaters, shirts and pajamas inspired by Phulera, and made by hand by weavers, knitters and tailors in villages across India. Every thread has a village.</p>
   </div>
   <h3>Top categories</h3><div class="tags">{tags}</div>
-  <h3>Edits</h3><div class="tags"><a href="shop.html?edit=Phulera%20Everyday">Phulera Drops</a> <a href="shop.html?edit=Pradhan%20Office%20Edit">Office Edit</a> <a href="shop.html?edit=Festive%20Edit">Festive Edit</a> <a href="shop.html?edit=Loom%20Fresh">Loom Fresh</a> <a href="shop.html?edit=Gifting">Diwali Gifting</a></div>
+  <h3>Edits</h3><div class="tags"><a href="shop.html?edit=Phulera%20Everyday">Phulera Drops</a> <a href="shop.html?edit=Pradhan%20Office%20Edit">Office Edit</a> <a href="shop.html?edit=Festive%20Edit">Festive Edit</a> <a href="shop.html?edit=Loom%20Fresh">Loom Fresh</a> <a href="shop.html?edit=Gifting">Shaadi Gifting</a></div>
   <div class="fcols">
     <div><h3>Shop</h3><ul><li><a href="shop.html">Shop All</a></li><li><a href="shop.html?edit=Gifting">Gift Sets</a></li><li><a href="shop.html?wish=1">Wishlist</a></li></ul></div>
     <div><h3>Help</h3><ul><li><a href="product.html#size-guide">Size Guide</a></li><li><a href="shipping.html">Shipping &amp; Delivery</a></li><li><a href="returns.html">Returns, Exchange &amp; Refunds</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
@@ -232,7 +232,7 @@ HOME = f'''<main id="main">
     <a class="lnk" href="shop.html">Shop all</a>
   </section>
 
-  <a class="band" href="shop.html?edit=Gifting"><span class="a">Diwali<br>gifting<br>is here</span><img src="assets/img/s-band.webp" alt="Pradhan ji in a check shirt" width="260" height="385" loading="lazy"><span class="b">Free<br>gift wrap</span></a>
+  <a class="band" href="shop.html?edit=Gifting"><span class="a">Shaadi<br>gifting<br>is here</span><img src="assets/img/s-band.webp" alt="Pradhan ji in a check shirt" width="260" height="385" loading="lazy"><span class="b">Free<br>gift wrap</span></a>
 
   <section class="edits">{''.join(f'<a class="edit" href="{h}"><img src="assets/img/{im}.webp" alt="" width="480" height="640" loading="lazy"><span class="t">{t}</span><span class="s">{s}</span></a>' for im, t, s, h in EDITS)}</section>
 
@@ -245,12 +245,12 @@ HOME = f'''<main id="main">
 '''
 
 STRIP = [('l-festive', 'New in', 'shop.html?edit=Phulera%20Everyday'), ('s-hero-pradhan', 'Office edit', 'shop.html?edit=Pradhan%20Office%20Edit'), ('h-ensemble', 'Festive edit', 'shop.html?edit=Festive%20Edit'),
-         ('l-everyday', 'Everyday', 'shop.html?edit=Phulera%20Everyday'), ('g-garland', 'Diwali gifting', 'shop.html?edit=Gifting')]
+         ('l-everyday', 'Everyday', 'shop.html?edit=Phulera%20Everyday'), ('g-garland', 'Shaadi gifting', 'shop.html?edit=Gifting')]
 
 SHOP = f'''<main id="main">
   <div class="strip">{''.join(f'<a href="{h}"><img src="assets/img/{im}.webp" alt="" width="720" height="400" loading="lazy"><span>{t}</span></a>' for im, t, h in STRIP)}</div>
   <div class="links" id="links"></div>
-  <div class="cards"><a href="shop.html?edit=Gifting" class="red"><span>Free gift wrap<br>this Diwali</span></a><a href="about.html"><img src="assets/img/banner.webp" alt="" width="1200" height="800" loading="lazy"><span>Straight out of Phulera</span></a><a href="about.html#enquire"><img src="assets/img/g-office.webp" alt="" width="720" height="405" loading="lazy"><span>Office gifting</span></a></div>
+  <div class="cards"><a href="shop.html?edit=Gifting" class="red"><span>Free gift wrap<br>this shaadi season</span></a><a href="about.html"><img src="assets/img/banner.webp" alt="" width="1200" height="800" loading="lazy"><span>Straight out of Phulera</span></a><a href="about.html#enquire"><img src="assets/img/g-office.webp" alt="" width="720" height="405" loading="lazy"><span>Office gifting</span></a></div>
   <section class="sec trend">
     <div class="sortbar"><h2 id="title">Shop All</h2><span id="count" style="color:var(--muted);font-size:14px"></span>
       <label style="margin-left:auto">Sort <select id="sort"><option value="rec">Recommended</option><option value="lo">Price low to high</option><option value="hi">Price high to low</option></select></label></div>
@@ -287,7 +287,7 @@ ABOUT = '''<main id="main">
       <p>Every village has its pradhan: the one people trust, who stands up for the community and carries its voice further than it could travel alone.</p>
       <p>We took the name because that is the role we want to play for India’s village artisans. Weavers in Chanderi, block printers in Kutch, women stitching Kantha in Bengal: their skills have been passed down for generations, yet too few people ever get to wear what they make.</p>
       <p>Pradhan by Panchayat brings their work to a wider market, in clothes designed for comfort, dignity and everyday wear. We work directly with artisan families, pay fairly and on time, and make in small batches. Every piece carries a village in its threads.</p>
-      <p id="enquire"><b>Gifting for a wedding or your office this Diwali?</b> Tell us what you need.</p>
+      <p id="enquire"><b>Gifting for a wedding or your office this season?</b> Tell us what you need.</p>
       <form class="enq" onsubmit="event.preventDefault();PBP.toast('Thanks. Enquiries open at launch')"><input type="text" placeholder="Your name" aria-label="Your name"><input type="email" placeholder="Email" aria-label="Email"><button class="btn" type="submit">Make an enquiry</button></form>
     </div>
   </section>

@@ -10,7 +10,7 @@
   if (grid) {
     const st = { cat: qs.get('c') || '', edit: qs.get('edit') || '', q: (qs.get('q') || '').toLowerCase(), wish: qs.has('wish'), sort: 'rec' };
     const links = $('#links');
-    const edits = [['Phulera Everyday', 'Phulera Drops'], ['Pradhan Office Edit', 'Office Edit'], ['Festive Edit', 'Festive Edit'], ['Loom Fresh', 'Loom Fresh'], ['Gifting', 'Diwali Gifting']];
+    const edits = [['Phulera Everyday', 'Phulera Drops'], ['Pradhan Office Edit', 'Office Edit'], ['Festive Edit', 'Festive Edit'], ['Loom Fresh', 'Loom Fresh'], ['Gifting', 'Shaadi Gifting']];
     links.innerHTML = `<button data-k="all" aria-pressed="${!st.cat && !st.edit && !st.wish}">All</button>`
       + PBP.categories.map((c) => `<button data-c="${c.id}" aria-pressed="${c.id === st.cat}">${c.name}</button>`).join('')
       + edits.map(([id, n]) => `<button data-e="${id}" aria-pressed="${id === st.edit}">${n}${id === 'Gifting' ? '<span class="tag">Free wrap</span>' : ''}</button>`).join('')
@@ -59,10 +59,10 @@
         <div class="two"><div><img src="${img(p.img)}" alt="" width="480" height="640" loading="lazy" style="transform:scale(1.4);object-position:50% 70%"></div><div><img src="${img(others[(PBP.products.indexOf(p) + 3) % others.length].img)}" alt="" width="480" height="640" loading="lazy"></div></div>
       </div>
       <div class="pinfo">
-        <div style="font-size:12px;text-transform:uppercase;color:var(--muted)"><a href="shop.html">Shop</a> / <a href="shop.html?c=${cat.id}">${cat.name}</a></div>
+        <div style="font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)"><a href="shop.html">Shop</a> / <a href="shop.html?c=${cat.id}">${cat.name}</a></div>
         <h1>${p.name}</h1>
         <div class="price">${PBP.inr(p.price)}<small>MRP inclusive of all taxes</small></div>
-        <div class="offer"><b>Diwali gifting</b>Free gift wrap, a handwritten note and a price-free invoice on this piece.</div>
+        <div class="offer"><b>Shaadi gifting</b>Free gift wrap, a handwritten note and a price-free invoice on this piece.</div>
         <div class="lbl"><span>Selected colour · <b>${col.name}</b></span></div>
         <div class="swatch"><img src="${img(p.img)}" alt="${col.name}" width="480" height="640"></div>
         <div class="lbl"><span>Select size</span><a href="#size-guide" onclick="document.getElementById('size-guide').open=true">Size guide</a></div>

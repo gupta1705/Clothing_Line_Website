@@ -20,7 +20,7 @@ PBP.colours = [
 ];
 
 PBP.products = [
-  { id: 'pradhan-half-sweater', name: 'Pradhan ji Half Sweater', price: 2499, cat: 'sweaters', img: 'p-half-sweater', tag: 'Diwali Special', line: 'Pradhan Office Edit', colour: 'mitti', sizes: ['M', 'L', 'XL', 'XXL'],
+  { id: 'pradhan-half-sweater', name: 'Pradhan ji Half Sweater', price: 2499, cat: 'sweaters', img: 'p-half-sweater', tag: 'Gift Pick', line: 'Pradhan Office Edit', colour: 'mitti', sizes: ['M', 'L', 'XL', 'XXL'],
     craft: 'Hand-knitted wool blend from a women’s collective in Kullu.', fit: 'Relaxed fit. Layers easily over shirts and kurtas.' },
   { id: 'sachiv-check-shirt', name: 'Sachiv ji Check Shirt', price: 1799, cat: 'shirts', img: 'p-check-shirt', tag: 'Phulera Drop', line: 'Phulera Everyday', colour: 'neel', sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     craft: 'Handloom cotton checks woven in Pochampally, Telangana.', fit: 'Regular fit with a soft collar. Sleeves roll up neatly.' },
@@ -34,7 +34,7 @@ PBP.products = [
     craft: 'Hand-knitted wool blend in deep maroon, from a women’s collective in Ludhiana.', fit: 'Regular fit. Made to sit over a check shirt on cold Phulera evenings.' },
   { id: 'sachiv-bike-ride-shirt', name: 'Sachiv ji Bike-Ride Shirt', price: 1899, cat: 'shirts', img: 'p-bike-shirt', tag: 'Limited Release', line: 'Phulera Everyday', colour: 'mitti', sizes: ['S', 'M', 'L', 'XL'],
     craft: 'Garment-dyed cotton in a deep rani-red, made for the ride to Phulera.', fit: 'Slim-regular fit. Soft enough under a backpack.' },
-  { id: 'phulera-gamchha-stole', name: 'Phulera Gamchha Stole', price: 1099, cat: 'gifts', img: 'p-gamchha', tag: 'Diwali Special', line: 'Gifting', colour: 'mehendi', sizes: ['Free'],
+  { id: 'phulera-gamchha-stole', name: 'Phulera Gamchha Stole', price: 1099, cat: 'gifts', img: 'p-gamchha', tag: 'Gift Pick', line: 'Gifting', colour: 'mehendi', sizes: ['Free'],
     craft: 'Hand-woven cotton gamchha with tasselled ends, Varanasi.', fit: 'One size. Wear it on the shoulder, Prahlad Cha style.' },
   { id: 'handloom-khadi-kurta', name: 'Handloom Khadi Kurta', price: 3499, cat: 'kurtas', img: 'p-khadi-kurta', tag: 'Festive Edit', line: 'Loom Fresh', colour: 'khadi', sizes: ['M', 'L', 'XL', 'XXL'],
     craft: 'Hand-spun, hand-woven khadi from artisan families in Bengal.', fit: 'Classic kurta length with side slits.' },
@@ -52,7 +52,7 @@ PBP.products = [
     craft: 'Handloom cotton in mehendi green.', fit: 'Relaxed, everyday kurta length.' },
   { id: 'jute-stripe-kurta', name: 'Jute-Stripe Kurta', price: 2699, cat: 'kurtas', img: 'p-kurta-jute', tag: 'New', line: 'Phulera Everyday', colour: 'haldi', sizes: ['M', 'L', 'XL', 'XXL'],
     craft: 'Fine-stripe handloom cotton in a jute tone.', fit: 'Straight, easy kurta length.' },
-  { id: 'pradhan-gift-box', name: 'The Pradhan Gift Box', price: 5999, cat: 'gifts', img: 'p-gift-box', tag: 'Diwali Special', line: 'Gifting', colour: 'haldi', sizes: ['M', 'L', 'XL', 'XXL'],
+  { id: 'pradhan-gift-box', name: 'The Pradhan Gift Box', price: 5999, cat: 'gifts', img: 'p-gift-box', tag: 'Gift Pick', line: 'Gifting', colour: 'haldi', sizes: ['M', 'L', 'XL', 'XXL'],
     craft: 'Khadi kurta, Nehru jacket and gamchha, wrapped in handmade paper with a handwritten note.', fit: 'Pick his kurta size. Easy exchange if it doesn’t fit.' }
 ];
 
