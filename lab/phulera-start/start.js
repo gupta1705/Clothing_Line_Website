@@ -163,7 +163,7 @@
   addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBill() });
 
   /* ---------- the office: a wheel of every piece ---------- */
-  var ring = $('.ring'), office = $('.office'), pcs = P ? P.products : [];
+  var ring = $('.ring'), office = $('.office'), pcs = P ? P.products : [], cue = $('.cue');
   $('.count').textContent = pcs.length;
   ring.innerHTML = pcs.map(function (d) { return '<a class="pc" href="product.html?id=' + d.id + '"><img src="assets/img/' + d.img + '.webp" alt="" loading="lazy"><span class="nm">' + esc(d.name) + '</span><span class="pr">' + inr(d.price) + '</span></a>' }).join('');
   var R = 0;
@@ -190,6 +190,7 @@
     if (hp < 1.2) {
       car.style.transform = 'translate3d(' + (sx * 18).toFixed(1) + 'px,' + (hp * 12).toFixed(2) + 'vh,0) scale(' + (1 - hp * .1).toFixed(3) + ')';
       word.style.translate = (sx * -26).toFixed(1) + 'px ' + (hp * -14).toFixed(2) + 'vh';
+      if (cue) cue.style.opacity = Math.max(0, 1 - hp * 4).toFixed(2);
     }
     var or = office.getBoundingClientRect();
     if (or.top < vh && or.bottom > 0) {

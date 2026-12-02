@@ -49,6 +49,10 @@ svg{display:block}
 .lk:focus-visible{outline-offset:6px}
 .hud{position:absolute;left:var(--pad);bottom:22px;z-index:3;display:grid;gap:6px}
 .ttl{font-size:clamp(18px,2vw,26px);font-weight:300;text-transform:uppercase;letter-spacing:.02em}
+/* scroll cue: a thread runs down under the label; fades out as you scroll (start.js) */
+.cue{position:absolute;left:50%;bottom:18px;z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;padding:6px 10px;white-space:nowrap}
+.cue i{width:2px;height:34px;background:linear-gradient(var(--accent) 50%,transparent 0) 0 0/2px 8px;animation:thread 1.6s linear infinite;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+@keyframes thread{to{background-position:0 16px}}
 
 /* the bill: a Gram Panchayat receipt prints out beside the look */
 .bill-on{overflow:hidden}
@@ -88,7 +92,7 @@ svg{display:block}
 .rc-foot{margin-top:18px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
 
 /* office: a wheel of pieces turns as you scroll (Mana's circle of cards) */
-.office{position:relative;height:320vh;background:var(--paper)}
+.office{position:relative;height:240vh;background:var(--paper)}
 .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
 .center{position:absolute;left:50%;top:15vh;transform:translateX(-50%);text-align:center;width:min(92vw,900px);z-index:2}
 .center .big{font-size:clamp(48px,8.5vw,140px);margin:14px 0 26px}
@@ -117,7 +121,7 @@ svg{display:block}
   .word{top:110px}
   .lk{bottom:17%}   /* clear of the counter and title below */
 
-  .office{height:280vh}
+  .office{height:210vh}
   .center{top:12vh}
   .frow{text-align:center;justify-content:center}
 }
@@ -152,4 +156,5 @@ svg{display:block}
   :root{transition:none}
   .pop .l{opacity:1;transform:none;transition:none}
   .hdr{transition:none}
+  .cue i{animation:none}
 }

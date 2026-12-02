@@ -219,12 +219,21 @@
   /* Sections rise in once as they come into view; items in a row follow one another */
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    const groups = ['.sec > .sh', '.sec > .lnk', '.cats > .cat', '.band', '.edits > .edit', '.trend > h2', '.tabs', '.foot > h2', '.foot .about', '.fcols > div', '#more', '.pdp ~ .sec h2'];
+    const groups = ['.sec > .sh', '.sec > .lnk', '.cats > .cat', '.band', '.edits > .edit', '.trend > h2', '.tabs', '.ftop > *', '.fcols > div', '.ftrust', '#more', '.pdp ~ .sec h2'];
     $$(groups.join(',')).forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight) return;  // already on screen at load: leave it alone
       el.classList.add('rv'); el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 6); io.observe(el);
     });
   }
+
+  /* Header slides away while reading down the page and comes back on the first scroll up (never while a panel is open) */
+  const root = document.documentElement; let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY;
+    if (Math.abs(d) < 6 || root.classList.contains('lock')) return;
+    root.classList.toggle('hdr-hide', d > 0 && y > 160);
+    lastY = y;
+  }, { passive: true });
 
   renderCart(); PBP.syncWish();
 })();
